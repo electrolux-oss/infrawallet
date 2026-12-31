@@ -41,8 +41,9 @@ jobs:
           registry-url: https://registry.npmjs.org/ # Needed for auth
 
       - name: yarn install
-        run: |
-          yarn install
+        env:
+          YARN_ENABLE_SCRIPTS: 'false'
+        run: yarn install --immutable
 
       - name: verify yarn dependency duplicates
         run: node scripts/verify-lockfile-duplicates.js
