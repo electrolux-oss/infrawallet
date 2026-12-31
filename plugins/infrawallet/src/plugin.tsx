@@ -1,11 +1,9 @@
 import {
-  configApiRef,
+  coreApis,
   createApiFactory,
   createFrontendPlugin,
-  identityApiRef,
   ApiBlueprint,
   PageBlueprint,
-  fetchApiRef,
 } from '@backstage/frontend-plugin-api';
 
 import {
@@ -31,20 +29,18 @@ export const page = PageBlueprint.make({
   },
 });
 
+const infraWalletApiFactory = createApiFactory({
+  api: infraWalletApiRef,
+  deps: {
+    identityApi: coreApis.identity,
+    configApi: coreApis.config,
+    fetchApi: coreApis.fetch,
+  },
+  factory: ({ identityApi, configApi, fetchApi }) => new InfraWalletApiClient({ identityApi, configApi, fetchApi }),
+});
+
 export const api = ApiBlueprint.make({
-  params: defineParams =>
-    defineParams(
-      createApiFactory({
-        api: infraWalletApiRef,
-        deps: {
-          identityApi: identityApiRef,
-          configApi: configApiRef,
-          fetchApi: fetchApiRef,
-        },
-        factory: ({ identityApi, configApi, fetchApi }) =>
-          new InfraWalletApiClient({ identityApi, configApi, fetchApi }),
-      }),
-    ),
+  params: defineParams => defineParams(infraWalletApiFactory),
 });
 
 export const infrawalletPlugin = createFrontendPlugin({
@@ -72,13 +68,7 @@ export const infraWalletPlugin = createPlugin({
   routes: {
     root: legacyRootRouteRef,
   },
-  apis: [
-    createApiFactory({
-      api: infraWalletApiRef,
-      deps: { identityApi: identityApiRef, configApi: configApiRef, fetchApi: fetchApiRef },
-      factory: ({ identityApi, configApi, fetchApi }) => new InfraWalletApiClient({ identityApi, configApi, fetchApi }),
-    }),
-  ],
+  apis: [infraWalletApiFactory],
 });
 
 /**

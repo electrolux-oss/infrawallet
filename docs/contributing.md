@@ -2,7 +2,17 @@
 
 ## Local Development
 
-First of all, make sure you are using either Node 18 or Node 20 for this project. Your plugin has been added to the example app in this repository, meaning you'll be able to access it by running `yarn install && yarn start` in the root directory, and then navigating to `http://localhost:3000/infrawallet`.
+Use Node.js 24 (24.15.0 or later) or 26 (26.13.0 or later). With nvm, run these commands from the repository root to start the example app:
+
+```sh
+nvm install
+nvm use
+corepack enable yarn
+yarn install
+yarn start
+```
+
+In an existing shell, run `nvm use` before starting the app. Open [InfraWallet](http://localhost:3000/infrawallet) and sign in as a guest. The frontend runs on port 3000 and needs the backend on port 7007.
 
 You can also serve the plugin in isolation by running `yarn start` in the plugin directory.
 This method of serving the plugin provides quicker iteration speed and a faster startup and hot reloads.

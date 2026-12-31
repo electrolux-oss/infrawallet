@@ -3,6 +3,12 @@ app:
   baseUrl: http://localhost:3000
 
   packages: all
+  extensions:
+    - app/routes:
+        config:
+          redirects:
+            - from: /
+              to: /infrawallet
 
 backend:
   auth:
