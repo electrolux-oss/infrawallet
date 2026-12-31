@@ -3,10 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "engines": {
-    "node": "22 || 24"
+    "node": "^24.15.0 || ^26.13.0"
   },
   "scripts": {
-    "start": "backstage-cli repo start",
+    "start": "node scripts/check-node-version.js && backstage-cli repo start",
     "build:backend": "yarn workspace backend build",
     "build:all": "backstage-cli repo build --all",
     "tsc": "tsc",
@@ -33,16 +33,19 @@
     "plugins/*"
   ],
   "devDependencies": {
-    "@backstage/cli": "^0.36.2",
-    "@backstage/cli-defaults": "^0.1.2",
-    "@backstage/repo-tools": "^0.18.0",
+    "@backstage/cli": "^0.37.0",
+    "@backstage/cli-defaults": "^0.1.9",
+    "@backstage/repo-tools": "^0.20.0",
     "@jest/environment-jsdom-abstract": "^30.0.0",
     "@types/jest": "^30.0.0",
+    "@types/jsdom": "^27",
     "jest": "^30.2.0",
+    "jsdom": "^27.1.0",
     "lint-staged": "^15.5.2",
     "node-gyp": "^10.0.0",
     "prettier": "^2.3.2",
-    "typescript": "~5.8.0"
+    "semver": "^7.8.6",
+    "typescript": "~5.9.0"
   },
   "resolutions": {
     "@types/react": "^18",

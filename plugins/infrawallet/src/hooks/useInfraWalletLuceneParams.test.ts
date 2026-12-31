@@ -149,7 +149,7 @@ describe('useInfraWalletLuceneParams', () => {
       const state = getInitialState();
 
       expect(state.monthRange.startMonth).toEqual(new Date(2024, 0, 1));
-      expect(state.monthRange.endMonth).toEqual(new Date(2024, 5, 1));
+      expect(state.monthRange.endMonth).toEqual(new Date(2024, 5, 30, 23, 59, 59, 999));
     });
 
     it('should parse granularity from URL parameter', () => {
@@ -202,7 +202,7 @@ describe('useInfraWalletLuceneParams', () => {
 
       // Should use URL params instead of defaults
       expect(state.monthRange.startMonth).toEqual(new Date(2023, 2, 1));
-      expect(state.monthRange.endMonth).toEqual(new Date(2023, 8, 1));
+      expect(state.monthRange.endMonth).toEqual(new Date(2023, 8, 30, 23, 59, 59, 999));
     });
 
     it('should use defaults when granularity is not in URL', () => {

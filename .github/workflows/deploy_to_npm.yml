@@ -21,7 +21,7 @@ jobs:
 
     strategy:
       matrix:
-        node-version: [20.x]
+        node-version: [24.x]
 
     env:
       NODE_OPTIONS: --max-old-space-size=8192
